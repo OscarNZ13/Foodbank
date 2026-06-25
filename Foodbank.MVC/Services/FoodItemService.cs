@@ -20,31 +20,31 @@ public class FoodItemService : IFoodItemService
 
     public async Task<IEnumerable<FoodItemViewModel>> GetFoodItemsAsync()
     {
-        var content = await _restProvider.GetAsync("https://localhost:44312/CategoryApi", null);
+        var content = await _restProvider.GetAsync("https://localhost:7052/FoodItemApi", null);
         return JsonProvider.DeserializeSimple<IEnumerable<FoodItemViewModel>>(content) ?? Enumerable.Empty<FoodItemViewModel>();
     }
 
     public async Task<FoodItemViewModel?> GetFoodItemByIdAsync(int id)
     {
-        var content = await _restProvider.GetAsync($"https://localhost:44312/CategoryApi/{id}", null);
+        var content = await _restProvider.GetAsync($"https://localhost:7052/FoodItemApi/{id}", null);
         return JsonProvider.DeserializeSimple<FoodItemViewModel>(content);
     }
 
     public async Task CreateFoodItemAsync(FoodItemViewModel model)
     {
         var json = JsonProvider.Serialize(model);
-        await _restProvider.PostAsync("https://localhost:44312/CategoryApi", json);
+        await _restProvider.PostAsync("https://localhost:7052/FoodItemApi", json);
     }
 
     public async Task UpdateFoodItemAsync(FoodItemViewModel model)
     {
         var json = JsonProvider.Serialize(model);
-        await _restProvider.PutAsync($"https://localhost:44312/CategoryApi/{model.FoodItemId}", model.FoodItemId.ToString(), json);
+        await _restProvider.PutAsync($"https://localhost:7052/FoodItemApi/{model.FoodItemId}", model.FoodItemId.ToString(), json);
     }
 
     public async Task DeleteFoodItemAsync(int id)
     {
-        await _restProvider.DeleteAsync($"https://localhost:44312/CategoryApi/{id}", id.ToString());
+        await _restProvider.DeleteAsync($"https://localhost:7052/FoodItemApi/{id}", id.ToString());
     }
 
 }
