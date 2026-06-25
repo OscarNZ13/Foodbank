@@ -1,0 +1,6 @@
+@Foodbank.Api_HostAddress = http://localhost:5016
+
+GET {{Foodbank.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

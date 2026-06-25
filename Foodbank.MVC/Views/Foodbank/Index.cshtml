@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Foodbank.MVC.Models.FoodItemViewModel>
+
+@{
+    ViewData["Title"] = "Food Page";
+}
+
+<h2>Food Items</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>FoodItemId</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Unit</th>
+            <th>QuantityInStock</th>
+            <th>ExpirationDate</th>
+            <th>IsPerishable</th>
+            <th>CaloriesPerServing</th>
+            <th>Ingredients</th>
+            <th>Barcode</th>
+            <th>Supplier</th>
+            <th>DateAdded</th>
+            <th>IsActive</th>
+            <th>RoleId</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <th>@f.FoodItemId</th>
+                <th>@f.Name</th>
+                <th>@f.Category</th>
+                <th>@f.Brand</th>
+                <th>@f.Description</th>
+                <th>@f.Price</th>
+                <th>@f.Unit</th>
+                <th>@f.QuantityInStock</th>
+                <th>@f.ExpirationDate</th>
+                <th>@f.IsPerishable</th>
+                <th>@f.CaloriesPerServing</th>
+                <th>@f.Ingredients</th>
+                <th>@f.Barcode</th>
+                <th>@f.Supplier</th>
+                <th>@f.DateAdded</th>
+                <th>@f.IsActive</th>
+                <th>@f.RoleId</th>
+                <th>@f.Role</th>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@f.FoodItemId" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@f.FoodItemId" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

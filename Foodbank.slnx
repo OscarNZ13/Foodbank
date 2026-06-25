@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Foodbank.Api/Foodbank.Api.csproj" />
+  <Project Path="Foodbank.Architecture/Foodbank.Architecture.csproj" />
+  <Project Path="Foodbank.DataAccess/Foodbank.DataAccess.csproj" />
+  <Project Path="Foodbank.Models/Foodbank.Models.csproj" />
+  <Project Path="Foodbank.MVC/Foodbank.MVC.csproj" />
+  <Project Path="Foodbank.Repository/Foodbank.Repository.csproj" />
+</Solution>
