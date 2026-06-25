@@ -10,15 +10,15 @@ public class FoodbankController : Controller
 
     public FoodbankController(IFoodItemService service) => _service = service;
 
-    // ── GET: Index – listado + búsqueda avanzada + paginación ────────────
-    public async Task<IActionResult> Index(FoodItemSearchViewModel search, int page = 1, int pageSize = 10)
+    // GET: Index – listado implementando búsqueda avanzada y paginación
+    public async Task<IActionResult> Index(FoodItemSearchViewModel search, int pagina = 1, int paginaSize = 10)
     {
         search ??= new FoodItemSearchViewModel();
 
         // Obtener todos los items del API
         var all = await _service.GetFoodItemsAsync();
 
-        // ── Aplicar filtros (lógica de búsqueda avanzada) ────────────────
+        // Aplicar filtros
         var filtered = all.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search.Name))
@@ -86,27 +86,27 @@ public class FoodbankController : Controller
         if (search.RoleId.HasValue)
             filtered = filtered.Where(f => f.RoleId == search.RoleId.Value);
 
-        // ── Paginación ───────────────────────────────────────────────────
+        // Paginación
         var list = filtered.ToList();
         int total = list.Count;
-        int totalPages = (int)Math.Ceiling(total / (double)pageSize);
-        page = Math.Max(1, Math.Min(page, Math.Max(1, totalPages)));
+        int totalpaginas = (int)Math.Ceiling(total / (double)paginaSize);
+        pagina = Math.Max(1, Math.Min(pagina, Math.Max(1, totalpaginas)));
 
         var paged = list
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
+            .Skip((pagina - 1) * paginaSize)
+            .Take(paginaSize)
             .ToList();
 
         ViewBag.Search = search;
-        ViewBag.Page = page;
-        ViewBag.PageSize = pageSize;
+        ViewBag.pagina = pagina;
+        ViewBag.paginaSize = paginaSize;
         ViewBag.Total = total;
-        ViewBag.TotalPages = totalPages;
+        ViewBag.Totalpaginas = totalpaginas;
 
         return View(paged);
     }
 
-    // ── POST: Crear ──────────────────────────────────────────────────────
+    // POST: Crear 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(FoodItemViewModel model)
@@ -122,16 +122,16 @@ public class FoodbankController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ── GET: Editar (partial para modal) ─────────────────────────────────
+    // GET: Editar (MODAL)
     [HttpGet]
     public async Task<IActionResult> GetEditForm(int id)
     {
         var item = await _service.GetFoodItemByIdAsync(id);
         if (item == null) return NotFound();
-        return PartialView("_EditForm", item);
+        return PartialView("_FoodItemForm", item);
     }
 
-    // ── POST: Editar ─────────────────────────────────────────────────────
+    // POST: Editar
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(FoodItemViewModel model)
@@ -147,7 +147,7 @@ public class FoodbankController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ── POST: Eliminar ───────────────────────────────────────────────────
+    // POST: Eliminar
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -157,3 +157,5 @@ public class FoodbankController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+
+

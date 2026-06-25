@@ -10,7 +10,7 @@
     int totalpaginas = (int)(ViewBag.Totalpaginas ?? 1);
 }
 
-<!-- ── pagina header ────────────────────────────────────── -->
+<!-- pagina header -->
 <div class="fb-pagina-header">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
@@ -26,7 +26,7 @@
 
 <div class="container-fluid pb-5">
 
-    <!-- ── Alertas ──────────────────────────────────────── -->
+    <!-- Alertas -->
     @if (TempData["Success"] != null)
     {
         <div class="alert alert-success alert-dismissible fade show">
@@ -42,7 +42,7 @@
         </div>
     }
 
-    <!-- ── Buscador avanzado ─────────────────────────────── -->
+    <!--Buscador avanzado -->
     <div class="fb-search-panel">
         <div class="fb-panel-title">🔍 Búsqueda avanzada</div>
 
@@ -147,7 +147,7 @@
                 <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                     <label class="form-label">¿Activo?</label>
                     <select name="IsActive" class="form-select">
-                    <option value="">Todos</option>
+                        <option value="">Todos</option>
  
                         @if (search.IsActive == true)
                         {
@@ -164,7 +164,7 @@
                             <option value="true">Sí</option>
                             <option value="false">No</option>
                         }
-                    </select
+                    </select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                     <label class="form-label">RoleId</label>
@@ -186,7 +186,7 @@
         </form>
     </div>
 
-    <!-- ── Tabla ─────────────────────────────────────────── -->
+    <!-- Tabla -->
     <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
         <span class="text-muted" style="font-size:.82rem;">
             Mostrando <strong>@Model.Count()</strong> de <strong>@total</strong>
@@ -282,7 +282,7 @@
         </div>
     </div>
 
-    <!-- ── Paginación ────────────────────────────────────── -->
+    <!-- Paginación -->
     @if (totalpaginas > 1)
     {
         <nav class="mt-3" aria-label="Paginación">
@@ -328,9 +328,7 @@
     }
 </div>
 
-<!-- ════════════════════════════════════════════════════════
-     MODAL – Crear
-═══════════════════════════════════════════════════════════ -->
+<!-- MODAL – Crear -->
 <div class="modal fade" id="modalCreate" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
@@ -353,9 +351,7 @@
     </div>
 </div>
 
-<!-- ════════════════════════════════════════════════════════
-     MODAL – Editar
-═══════════════════════════════════════════════════════════ -->
+<!-- MODAL – Editar -->
 <div class="modal fade" id="modalEdit" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
@@ -382,9 +378,7 @@
     </div>
 </div>
 
-<!-- ════════════════════════════════════════════════════════
-     MODAL – Confirmar eliminación
-═══════════════════════════════════════════════════════════ -->
+<!-- MODAL – Confirmar eliminación -->
 <div class="modal fade" id="modalDelete" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -412,7 +406,7 @@
 
 @section Scripts {
 <script>
-    // ── Abrir modal editar: carga el partial con los datos del item ────
+    // Abrir modal editar: carga el partial con los datos del item
     async function openEdit(id) {
         const modal = new bootstrap.Modal(document.getElementById('modalEdit'));
         const body  = document.getElementById('editModalBody');
@@ -428,14 +422,14 @@
         }
     }
 
-    // ── Confirmar eliminación ─────────────────────────────────────────
+    // Confirmar eliminación
     function confirmDelete(id, name) {
         document.getElementById('deleteItemId').value = id;
         document.getElementById('deleteItemName').textContent = name;
         new bootstrap.Modal(document.getElementById('modalDelete')).show();
     }
 
-    // ── Cambiar items por página ──────────────────────────────────────
+    // Cambiar items por página
     function changepaginaSize(size) {
         const url = new URL(window.location.href);
         url.searchParams.set('paginaSize', size);
@@ -445,7 +439,6 @@
 </script>
 }
 
-@* ── Helper: construye URL de paginación preservando filtros activos ─── *@
 @functions {
     string BuildpaginaUrl(Foodbank.MVC.Models.FoodItemSearchViewModel s, int p, int ps)
     {
